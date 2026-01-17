@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Anime Video World</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top, #1a0000, #000);
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 40px 20px;
+    animation: fadeDown 1.2s ease;
+}
+
+header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 46px;
+    color: #d4af37;
+    letter-spacing: 3px;
+}
+
+header p {
+    opacity: 0.8;
+}
+
+/* BUTTON */
+.upload-btn {
+    background: linear-gradient(45deg, #8b0000, #ff0000);
+    border: none;
+    padding: 15px 30px;
+    color: white;
+    font-size: 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255,0,0,0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.upload-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(255,0,0,0.9);
+}
+
+/* VIDEO SECTION */
+section {
+    padding: 50px 20px;
+    max-width: 1100px;
+    margin: auto;
+    animation: fadeUp 1.2s ease;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.video-card {
+    background: rgba(20,20,20,0.9);
+    border: 2px solid #8b0000;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 0 20px rgba(139,0,0,0.4);
+    transition: transform 0.4s;
+}
+
+.video-card:hover {
+    transform: translateY(-10px);
+}
+
+video {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    font-size: 14px;
+    opacity: 0.6;
+}
+
+/* ANIMATIONS */
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>ANIME VIDEO WORLD</h1>
+    <p>Solo el administrador puede subir videos</p>
+    <br>
+
+    <!-- INPUT OCULTO -->
+    <input type="file" id="videoInput" accept="video/*" multiple hidden>
+
+    <!-- BOTÓN OCULTO -->
+    <button class="upload-btn" id="uploadBtn" style="display:none;"
+    onclick="document.getElementById('videoInput').click()">
+        Subir Videos
+    </button>
+</header>
+
+<section>
+    <div class="video-grid" id="videoGrid"></div>
+</section>
+
+<footer>
+    © 2026 Anime Video World
+</footer>
+
+<script>
+/* ===== SUBIR Y MOSTRAR VIDEOS ===== */
+const videoInput = document.getElementById('videoInput');
+const videoGrid = document.getElementById('videoGrid');
+
+videoInput.addEventListener('change', function () {
+    for (let file of this.files) {
+        const videoURL = URL.createObjectURL(file);
+
+        const card = document.createElement('div');
+        card.className = 'video-card';
+
+        const video = document.createElement('video');
+        video.src = videoURL;
+        video.controls = true;
+
+        card.appendChild(video);
+        videoGrid.appendChild(card);
+    }
+});
+</script>
+
+<script>
+/* ===== MODO ADMIN (SOLO TÚ) ===== */
+const PASSWORD = "admin"; // ⬅️ CAMBIA LA CONTRASEÑA
+
+document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey && e.key === "u") {
+        const pass = prompt("Contraseña de administrador:");
+        if (pass === PASSWORD) {
+            document.getElementById("uploadBtn").style.display = "inline-block";
+            alert("Modo administrador activado");
+        } else {
+            alert("Contraseña incorrecta");
+        }
+    }
+});
+</script>
+
+</body>
+</html>
